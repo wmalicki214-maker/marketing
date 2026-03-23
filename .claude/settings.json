@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "coreyhaines31/marketingskills": {
+      "source": {
+        "source": "github",
+        "repo": "coreyhaines31/marketingskills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "marketing-skills@coreyhaines31/marketingskills": true
+  }
+}
