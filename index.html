@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StravioLeads | Lead Generation for Roofing Companies</title>
+    <meta name="description" content="StravioLeads connects roofing contractors with high-quality homeowner leads. Free inspections, insurance claim assistance, and exclusive lead generation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* ========== COLORS ========== */
+        :root {
+            --orange: #e8621c;
+            --orange-hover: #ff7a33;
+            --dark: #0a0a0a;
+            --dark-card: #111111;
+            --dark-card-hover: #1a1a1a;
+            --border: #222;
+            --text: #ccc;
+            --text-light: #999;
+            --white: #ffffff;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10,10,10,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--white);
+        }
+        .nav-logo span { color: var(--orange); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-cta {
+            background: var(--orange) !important;
+            color: var(--white) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600 !important;
+            transition: background 0.3s !important;
+        }
+        .nav-cta:hover { background: var(--orange-hover) !important; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: 0.3s;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(232,98,28,0.08) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        .hero-content { position: relative; max-width: 900px; }
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid var(--orange);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--orange);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+        .hero h1 span { color: var(--orange); }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--orange);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--orange-hover); transform: translateY(-2px); }
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: transparent;
+            cursor: pointer;
+        }
+        .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+        .hero-stat h3 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--orange);
+        }
+        .hero-stat p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* ========== SECTIONS ========== */
+        section { padding: 6rem 2rem; }
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        .section-header h2 span { color: var(--orange); }
+        .section-header p { color: var(--text-light); font-size: 1.05rem; }
+
+        /* ========== SERVICES ========== */
+        #services { background: var(--dark); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+        }
+        .service-card:hover {
+            border-color: var(--orange);
+            background: var(--dark-card-hover);
+            transform: translateY(-4px);
+        }
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(232,98,28,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+        .service-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+        .service-card p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* ========== HOW IT WORKS ========== */
+        #how-it-works { background: #080808; }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .step {
+            text-align: center;
+            padding: 2rem;
+        }
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--white);
+            margin: 0 auto 1.5rem;
+        }
+        .step h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+        .step p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* ========== RESULTS ========== */
+        #results { background: var(--dark); }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .result-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        .result-card:hover { border-color: var(--orange); }
+        .result-card h3 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+        .result-card p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* ========== TESTIMONIALS ========== */
+        #testimonials { background: #080808; }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .testimonial-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+        }
+        .testimonial-stars {
+            color: var(--orange);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        .testimonial-card blockquote {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--white);
+            font-size: 0.95rem;
+        }
+        .testimonial-role {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* ========== PRICING ========== */
+        #pricing { background: var(--dark); }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+        }
+        .pricing-card.featured {
+            border-color: var(--orange);
+            transform: scale(1.03);
+        }
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--orange);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            letter-spacing: 1px;
+        }
+        .pricing-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+        .pricing-card .price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--orange);
+            margin: 1rem 0;
+        }
+        .pricing-card .price small {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        .pricing-card ul { margin: 2rem 0; }
+        .pricing-card li {
+            padding: 0.6rem 0;
+            color: var(--text);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .pricing-card li:last-child { border-bottom: none; }
+        .pricing-card .btn-primary,
+        .pricing-card .btn-outline { width: 100%; display: block; text-align: center; }
+
+        /* ========== FAQ ========== */
+        #faq { background: #080808; }
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.5rem 0;
+            text-align: left;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .faq-question:hover { color: var(--orange); }
+        .faq-question .icon {
+            font-size: 1.5rem;
+            color: var(--orange);
+            transition: transform 0.3s;
+            font-weight: 300;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+        .faq-answer.open { max-height: 300px; }
+        .faq-answer p {
+            padding-bottom: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ========== CTA ========== */
+        .cta-section {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(232,98,28,0.15) 0%, var(--dark) 70%);
+            border-top: 1px solid var(--border);
+        }
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        .cta-section h2 span { color: var(--orange); }
+        .cta-section p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            background: var(--dark);
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+        .footer-logo span { color: var(--orange); }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--orange); }
+        .footer-copy {
+            width: 100%;
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10,10,10,0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+            .hero-stats { flex-direction: column; gap: 1.5rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-header h2 { font-size: 2rem; }
+            .pricing-card.featured { transform: none; }
+            .cta-section h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+        <div class="nav-logo">STRAVIO<span>.</span></div>
+        <div class="nav-links" id="navLinks">
+            <a href="#services">Services</a>
+            <a href="#how-it-works">Process</a>
+            <a href="#results">Results</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact" class="nav-cta">Get Started</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Lead Generation Agency</div>
+            <h1>We Fill Your Roofing Pipeline With <span>Exclusive Leads</span></h1>
+            <p>Connecting homeowners with trusted, licensed roofing contractors. Free inspections. Insurance claim assistance. More jobs, less chasing.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Get Exclusive Leads</a>
+                <a href="#how-it-works" class="btn-outline">See How It Works</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <h3>500+</h3>
+                    <p>Leads Generated Monthly</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>35%</h3>
+                    <p>Average Close Rate</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>10x</h3>
+                    <p>Average ROI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-header">
+            <h2>What We <span>Do</span></h2>
+            <p>End-to-end lead generation built specifically for roofing companies that want to grow.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">&#9751;</div>
+                <h3>Exclusive Roofing Leads</h3>
+                <p>High-intent homeowner leads delivered directly to you. No sharing with competitors. Every lead is yours alone.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#9881;</div>
+                <h3>Facebook & Google Ads</h3>
+                <p>Targeted paid campaigns that reach homeowners actively looking for roof repairs, replacements, and inspections in your area.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#9993;</div>
+                <h3>Insurance Claim Leads</h3>
+                <p>Connect with homeowners navigating storm damage and insurance claims. High-ticket jobs that close fast.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#9742;</div>
+                <h3>Appointment Setting</h3>
+                <p>We don't just send leads — we book appointments directly on your calendar so you can focus on closing.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#9733;</div>
+                <h3>Free Inspection Campaigns</h3>
+                <p>Drive volume with free roof inspection offers that get homeowners to raise their hand and let you on the roof.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#9832;</div>
+                <h3>CRM & Follow-Up Systems</h3>
+                <p>Automated text and email follow-up sequences so no lead slips through the cracks. Speed to lead wins.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works">
+        <div class="section-header">
+            <h2>How It <span>Works</span></h2>
+            <p>A simple, proven process to fill your roofing pipeline in 30 days or less.</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Strategy Call</h3>
+                <p>We learn your service area, ideal jobs, and revenue goals. Then we build a custom lead gen plan for your company.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Launch Campaigns</h3>
+                <p>We build high-converting ads and landing pages targeting homeowners in your area who need roofing services right now.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Deliver Leads</h3>
+                <p>Exclusive, qualified leads flow directly to your phone and CRM. We handle follow-up so you never miss an opportunity.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Scale & Optimize</h3>
+                <p>We track every dollar and continuously optimize campaigns to lower your cost per lead and increase your close rate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results">
+        <div class="section-header">
+            <h2>Real <span>Results</span></h2>
+            <p>Numbers that speak for themselves. Here's what our roofing partners experience.</p>
+        </div>
+        <div class="results-grid">
+            <div class="result-card">
+                <h3>$12M+</h3>
+                <p>Revenue Generated for Clients</p>
+            </div>
+            <div class="result-card">
+                <h3>150+</h3>
+                <p>Roofing Companies Served</p>
+            </div>
+            <div class="result-card">
+                <h3>$28</h3>
+                <p>Average Cost Per Lead</p>
+            </div>
+            <div class="result-card">
+                <h3>48hrs</h3>
+                <p>Average Time to First Lead</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="section-header">
+            <h2>What Roofers <span>Say</span></h2>
+            <p>Don't just take our word for it. Hear from contractors who've grown with StravioLeads.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>"StravioLeads changed our business. We went from 5 jobs a month to over 20. The leads are high quality and actually pick up the phone."</blockquote>
+                <div class="testimonial-author">Marcus T.</div>
+                <div class="testimonial-role">Owner, Summit Roofing Solutions</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>"The insurance claim leads alone paid for the entire service in the first week. These guys understand the roofing business."</blockquote>
+                <div class="testimonial-author">David R.</div>
+                <div class="testimonial-role">CEO, Apex Roofing & Restoration</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>"We tried 3 other marketing agencies before StravioLeads. None of them understood roofing like these guys. Our close rate doubled."</blockquote>
+                <div class="testimonial-author">Sarah K.</div>
+                <div class="testimonial-role">Operations Manager, TrueShield Roofing</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+        <div class="section-header">
+            <h2>Simple <span>Pricing</span></h2>
+            <p>No long-term contracts. No hidden fees. Cancel anytime.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <p style="color: var(--text-light);">For new roofing companies</p>
+                <div class="price">$997<small>/mo</small></div>
+                <ul>
+                    <li>Up to 30 Exclusive Leads/mo</li>
+                    <li>Facebook Ad Campaigns</li>
+                    <li>Custom Landing Page</li>
+                    <li>CRM Setup</li>
+                    <li>Weekly Reporting</li>
+                </ul>
+                <a href="#contact" class="btn-outline">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Growth</h3>
+                <p style="color: var(--text-light);">For scaling roofing companies</p>
+                <div class="price">$1,997<small>/mo</small></div>
+                <ul>
+                    <li>Up to 75 Exclusive Leads/mo</li>
+                    <li>Facebook + Google Ads</li>
+                    <li>Appointment Setting</li>
+                    <li>Automated Follow-Up System</li>
+                    <li>Dedicated Account Manager</li>
+                </ul>
+                <a href="#contact" class="btn-primary">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <p style="color: var(--text-light);">For multi-location operations</p>
+                <div class="price">Custom</div>
+                <ul>
+                    <li>Unlimited Lead Volume</li>
+                    <li>Multi-Channel Campaigns</li>
+                    <li>Full Appointment Setting</li>
+                    <li>Insurance Claim Campaigns</li>
+                    <li>Priority Support & Strategy</li>
+                </ul>
+                <a href="#contact" class="btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="section-header">
+            <h2>Frequently Asked <span>Questions</span></h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    How quickly will I start getting leads?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Most clients see their first leads within 48 hours of campaign launch. We typically have campaigns live within 5-7 business days of onboarding.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Are the leads shared with other roofers?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Never. Every lead is 100% exclusive to you. We don't sell shared leads. When a homeowner fills out your form, they're your lead alone.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    What if I'm not happy with the results?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>We operate month-to-month with no long-term contracts. If you're not seeing ROI, you can cancel anytime. That said, our retention rate is over 90% because we deliver.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Do you work with roofers in my area?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>We serve roofing companies nationwide. To protect our clients, we only work with one roofer per service area — so availability is limited. Book a call to check your area.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    What's included in the ad spend?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Our management fees are separate from ad spend. We typically recommend $1,000-$3,000/month in ad spend depending on your market and goals. You pay ad platforms directly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+        <h2>Ready to <span>Grow?</span></h2>
+        <p>Book a free strategy call and see how many exclusive roofing leads we can generate in your area.</p>
+        <a href="https://www.facebook.com/profile.php?id=61585014383327" class="btn-primary" target="_blank" rel="noopener">Book Your Free Strategy Call</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">STRAVIO<span>.</span></div>
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#how-it-works">Process</a>
+                <a href="#results">Results</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-copy">&copy; 2026 StravioLeads. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // FAQ toggle
+        function toggleFaq(btn) {
+            var answer = btn.nextElementSibling;
+            var icon = btn.querySelector('.icon');
+            var isOpen = answer.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(function(a) { a.classList.remove('open'); });
+            document.querySelectorAll('.faq-question .icon').forEach(function(i) { i.textContent = '+'; });
+
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.textContent = '−';
+            }
+        }
+
+        // Animate stats on scroll
+        var animated = false;
+        function animateCounters() {
+            if (animated) return;
+            var stats = document.querySelectorAll('.hero-stat h3, .result-card h3');
+            var trigger = document.querySelector('.hero-stats');
+            if (!trigger) return;
+            var rect = trigger.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                animated = true;
+            }
+        }
+        window.addEventListener('scroll', animateCounters);
+    </script>
+
+</body>
+</html>
